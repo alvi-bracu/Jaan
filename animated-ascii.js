@@ -674,7 +674,7 @@
     reader.onload = () => {
       // A new photo: keep the wind/clothing defaults, but eyes and hand are unknown until set up.
       calib = null;
-      load(reader.result, window.PHOTO_SETTINGS);
+      load(reader.result, { eyes: [], face: { x: 0.5, y: 0.42, w: 0.18, h: 0.28 }, wind: { x: 1, y: -0.2 } });
       eyesBtn.hidden = false;
       showToast("Picture loaded. Tap <b>Set eyes</b>, then your eyes and chin, to switch on blinking.");
       setTimeout(() => { if (!calib) showToast(""); }, 8000);
@@ -716,7 +716,7 @@
     const code = `eyes: [\n    ${JSON.stringify(eyesSet[0])},\n    ${JSON.stringify(eyesSet[1])}\n  ],\n  face: ${JSON.stringify(faceSet)},`
       .replace(/"(\w+)":/g, "$1: ").replace(/,(?=\w)/g, ", ");
     if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
-    showToast(`Done! Blinking and eye-tracking are on. Site owner: to keep these for photo.jpg, paste them into
+    showToast(`Done! Blinking and eye-tracking are on. Site owner: to keep these for photo.jpeg, paste them into
       <b>PHOTO_SETTINGS</b> in portrait.js:<pre>${code}</pre>
       <i>Press D to check the green shapes. Click anywhere to close.</i>`);
     calib = { done: true };
@@ -757,7 +757,7 @@
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
 
   build();   // size the canvas right away, even before a photo is chosen
-  // What visitors see first: my-portrait.js if present, else photo.jpg next to
+  // What visitors see first: my-portrait.js if present, else photo.jpeg next to
   // index.html, else the drawn portrait from portrait.js.
   const showDefault = () => load(window.PORTRAIT_SRC);
   if (window.PORTRAIT_SRC !== window.DRAWN_PORTRAIT || !location.protocol.startsWith("http")) showDefault();
@@ -765,7 +765,7 @@
     const probe = new Image();
     probe.onload = () => { if (!image) { load(probe.src, window.PHOTO_SETTINGS); eyesBtn.hidden = false; } };
     probe.onerror = () => { if (!image) showDefault(); };
-    probe.src = "photo.jpg";
+    probe.src = "photo.jpeg";
   }
   requestAnimationFrame(frame);
 })();

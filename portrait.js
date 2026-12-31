@@ -1,12 +1,13 @@
 // What the page shows before anyone uploads a picture.
 //
-// To show YOUR OWN picture to every visitor: add a file named photo.jpg next to
-// index.html. A head-and-shoulders shot on a plain white background looks best.
-// Then open your site, click "Set eyes", click both eyes and the chin, and paste
-// the printed eyes/face lines into PHOTO_SETTINGS below.
+// The main picture is photo.jpeg, next to index.html. These settings belong to it.
+// If you replace the picture, click "Set eyes" on the site and paste the new lines here.
 window.PHOTO_SETTINGS = {
-  eyes: [],
-  face: { x: 0.5, y: 0.42, w: 0.18, h: 0.28 },
+  eyes: [
+    { x: 0.5, y: 0.503, w: 0.074, h: 0.023 },
+    { x: 0.664, y: 0.512, w: 0.074, h: 0.023 }
+  ],
+  face: { x: 0.57, y: 0.558, w: 0.164, h: 0.17 },
   wind: { x: 1, y: -0.2 }
 };
 
