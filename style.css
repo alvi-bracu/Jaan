@@ -43,3 +43,18 @@ body[data-theme="paper"] { background: #f2f2f2; }
   font: 13px/1.5 ui-monospace, Menlo, monospace;
 }
 #toast pre { margin-top: 8px; padding: 8px; background: #000; border-radius: 6px; white-space: pre-wrap; user-select: text; }
+
+#greeting {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  font: 700 clamp(28px, 6vw, 52px)/1.25 "Dancing Script", cursive;
+  color: #fff;
+  text-shadow: 0 0 6px #000, 0 0 14px #000, 0 0 28px #ff4d7a;
+  pointer-events: none;
+  animation: greet 1.8s ease 2.5s both;
+}
+#greeting[hidden] { display: none; }
+@keyframes greet { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
