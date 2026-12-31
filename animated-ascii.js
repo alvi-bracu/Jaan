@@ -664,7 +664,7 @@
 
   // ---------- Choosing a photo in the browser ----------
   // Nothing is uploaded anywhere: the photo is read and drawn right here on your computer.
-  const welcome = document.getElementById("welcome");
+  const eyesBtn = document.getElementById("eyes-btn");
   const toast = document.getElementById("toast");
   const showToast = (html) => { toast.innerHTML = html; toast.hidden = !html; };
 
@@ -673,10 +673,10 @@
     const reader = new FileReader();
     reader.onload = () => {
       // A new photo: keep the wind/clothing defaults, but eyes and hand are unknown until set up.
-      const base = window.PORTRAIT_SETTINGS || {};
-      load(reader.result, { face: base.face || { x: 0.5, y: 0.42, w: 0.18, h: 0.28 }, wind: base.wind });
-      if (welcome) welcome.hidden = true;
-      showToast("Photo loaded. Press <b>C</b> and click your eyes and chin to switch on blinking and eye-tracking.");
+      calib = null;
+      load(reader.result, window.PHOTO_SETTINGS);
+      eyesBtn.hidden = false;
+      showToast("Picture loaded. Tap <b>Set eyes</b>, then your eyes and chin, to switch on blinking.");
       setTimeout(() => { if (!calib) showToast(""); }, 8000);
     };
     reader.readAsDataURL(file);
@@ -684,7 +684,9 @@
   window.addEventListener("dragover", (e) => e.preventDefault());
   window.addEventListener("drop", (e) => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
   const picker = document.getElementById("picker");
-  if (picker) picker.addEventListener("change", () => loadFile(picker.files[0]));
+  picker.addEventListener("change", () => { loadFile(picker.files[0]); picker.value = ""; });
+  document.getElementById("upload-btn").addEventListener("click", () => picker.click());
+  eyesBtn.addEventListener("click", () => startCalib());
 
   // ---------- Set-up mode (press C): click left eye, right eye, chin ----------
   let calib = null;
@@ -714,8 +716,8 @@
     const code = `eyes: [\n    ${JSON.stringify(eyesSet[0])},\n    ${JSON.stringify(eyesSet[1])}\n  ],\n  face: ${JSON.stringify(faceSet)},`
       .replace(/"(\w+)":/g, "$1: ").replace(/,(?=\w)/g, ", ");
     if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
-    showToast(`Done! Blinking and eye-tracking are on. To keep these, paste into the settings in
-      <b>my-portrait.js</b> (or portrait.js), replacing the eyes/face lines:<pre>${code}</pre>
+    showToast(`Done! Blinking and eye-tracking are on. Site owner: to keep these for photo.jpg, paste them into
+      <b>PHOTO_SETTINGS</b> in portrait.js:<pre>${code}</pre>
       <i>Press D to check the green shapes. Click anywhere to close.</i>`);
     calib = { done: true };
   }
@@ -729,7 +731,7 @@
   document.addEventListener("pointerleave", () => { mouse.active = false; });
   window.addEventListener("blur", () => { mouse.active = false; });
   window.addEventListener("pointerdown", (e) => {
-    if (e.target.closest && e.target.closest("#welcome, #toast pre")) return;
+    if (e.target.closest && e.target.closest("#controls, #toast pre")) return;
     if (calib && calib.done) { calib = null; showToast(""); return; }
     if (calib) { calibClick(e.clientX, e.clientY); return; }
     setMouse(e.clientX, e.clientY);
@@ -755,7 +757,15 @@
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
 
   build();   // size the canvas right away, even before a photo is chosen
-  if (window.PORTRAIT_SRC) load(window.PORTRAIT_SRC);
-  else if (welcome) welcome.hidden = false;   // no photo yet: show the "choose a photo" screen
+  // What visitors see first: my-portrait.js if present, else photo.jpg next to
+  // index.html, else the drawn portrait from portrait.js.
+  const showDefault = () => load(window.PORTRAIT_SRC);
+  if (window.PORTRAIT_SRC !== window.DRAWN_PORTRAIT || !location.protocol.startsWith("http")) showDefault();
+  else {
+    const probe = new Image();
+    probe.onload = () => { if (!image) { load(probe.src, window.PHOTO_SETTINGS); eyesBtn.hidden = false; } };
+    probe.onerror = () => { if (!image) showDefault(); };
+    probe.src = "photo.jpg";
+  }
   requestAnimationFrame(frame);
 })();
