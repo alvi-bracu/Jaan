@@ -82,8 +82,9 @@
 
     // Portrait fills the frame height and runs off the bottom edge, like a film close-up.
     const imgAspect = image.width / image.height;
-    const portraitH = W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.9, (stage.w * 0.96) / imgAspect);
-    rows = clamp(Math.round(portraitH / CHAR_SIZE), 40, 130);   // chunky but detailed characters
+    const portraitH = W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.9, (stage.w * 1.1) / imgAspect);
+    const charSize = Math.min(W, H) < 600 ? 5.5 : CHAR_SIZE;
+    rows = clamp(Math.round(portraitH / charSize), 40, 130);   // chunky but detailed characters
     cols = Math.round((rows * imgAspect) / CHAR_ASPECT);
     cellH = portraitH / rows; cellW = cellH * CHAR_ASPECT;
     offsetX = stage.x + (stage.w - cols * cellW) / 2;
@@ -621,7 +622,7 @@
     bctx.drawImage(canvas, 0, 0, bloom.width, bloom.height);
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = 0.6;
+    ctx.globalAlpha = Math.min(W, H) < 600 ? 0.25 : 0.6;
     ctx.filter = "blur(5px)";
     ctx.drawImage(bloom, 0, 0, W, H);
     ctx.restore();
@@ -765,7 +766,7 @@
     const probe = new Image();
     probe.onload = () => { if (!image) { load(probe.src, window.PHOTO_SETTINGS); eyesBtn.hidden = false; } };
     probe.onerror = () => { if (!image) showDefault(); };
-    probe.src = "photo.jpeg";
+    probe.src = "photo.jpeg?v=" + Date.now();
   }
   requestAnimationFrame(frame);
 })();

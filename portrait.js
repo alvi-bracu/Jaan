@@ -4,10 +4,10 @@
 // If you replace the picture, click "Set eyes" on the site and paste the new lines here.
 window.PHOTO_SETTINGS = {
   eyes: [
-    { x: 0.5, y: 0.503, w: 0.074, h: 0.023 },
-    { x: 0.664, y: 0.512, w: 0.074, h: 0.023 }
+    { x: 0.507, y: 0.256, w: 0.072, h: 0.022 },
+    { x: 0.653, y: 0.299, w: 0.072, h: 0.022 }
   ],
-  face: { x: 0.57, y: 0.558, w: 0.164, h: 0.17 },
+  face: { x: 0.56, y: 0.3, w: 0.17, h: 0.15 },
   wind: { x: 1, y: -0.2 }
 };
 
