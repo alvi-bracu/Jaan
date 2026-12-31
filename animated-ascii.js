@@ -666,6 +666,7 @@
   // ---------- Choosing a photo in the browser ----------
   // Nothing is uploaded anywhere: the photo is read and drawn right here on your computer.
   const eyesBtn = document.getElementById("eyes-btn");
+  const greeting = document.getElementById("greeting");
   const toast = document.getElementById("toast");
   const showToast = (html) => { toast.innerHTML = html; toast.hidden = !html; };
 
@@ -675,6 +676,7 @@
     reader.onload = () => {
       // A new photo: keep the wind/clothing defaults, but eyes and hand are unknown until set up.
       calib = null;
+      greeting.hidden = true;   // the message belongs to the main picture only
       load(reader.result, { eyes: [], face: { x: 0.5, y: 0.42, w: 0.18, h: 0.28 }, wind: { x: 1, y: -0.2 } });
       eyesBtn.hidden = false;
       showToast("Picture loaded. Tap <b>Set eyes</b>, then your eyes and chin, to switch on blinking.");
@@ -764,7 +766,7 @@
   if (window.PORTRAIT_SRC !== window.DRAWN_PORTRAIT || !location.protocol.startsWith("http")) showDefault();
   else {
     const probe = new Image();
-    probe.onload = () => { if (!image) { load(probe.src, window.PHOTO_SETTINGS); eyesBtn.hidden = false; } };
+    probe.onload = () => { if (!image) { load(probe.src, window.PHOTO_SETTINGS); eyesBtn.hidden = false; greeting.hidden = false; } };
     probe.onerror = () => { if (!image) showDefault(); };
     probe.src = "photo.jpeg?v=" + Date.now();
   }

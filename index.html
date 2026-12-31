@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Animated ASCII Portrait</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
@@ -15,11 +16,13 @@
     <input id="picker" type="file" accept="image/*" hidden />
   </div>
 
+  <div id="greeting" hidden>Happy New Year my AnshuJaan ❤️</div>
+
   <div id="toast" hidden></div>
 
   <script src="portrait.js?v=4"></script>
   <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
-  <script src="animated-ascii.js?v=4"></script>
+  <script src="animated-ascii.js?v=5"></script>
 </body>
 </html>
